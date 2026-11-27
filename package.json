@@ -6,7 +6,11 @@
 		"clean": "rm -rf dist",
 		"start": "webpack server --config webpack.config.js --env env=dev",
 		"build": "webpack --config webpack.config.js --env env=prod",
-		"build-prod": "npm run build"
+		"build-prod": "npm run build",
+		"upload": "./make-dist.sh"
+	},
+	"wedosUpload": {
+		"remote": "/www/subdom/app/sazka/"
 	},
 	"author": "Roman Makudera",
 	"license": "ISC",
@@ -60,6 +64,7 @@
 		"webpack": "^5.76.3",
 		"webpack-cli": "^5.0.1",
 		"webpack-dev-server": "^4.13.1",
+		"wedos-upload": "github:LorDOniX/wedos-upload",
 		"zustand": "^4.3.6"
 	},
 	"dependencies": {

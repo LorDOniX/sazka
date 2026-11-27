@@ -37,7 +37,9 @@ V podadresáři `dist` je k nalezení sbírka assetů a index.html soubor, kter�
 
 ## Release postup
 
-Obsah localhost/ jako statických souborů poslat ven
+- `npm run upload` (`make-dist.sh`) – zvýší verzi, build a nahrání `dist/` na FTP do `/www/subdom/app/sazka/` = https://app.makuderovi.cz/sazka/
+- balíček [`wedos-upload`](https://github.com/LorDOniX/wedos-upload), cíl v `package.json` pod klíčem `wedosUpload`, přístup na FTP v proměnných prostředí `WEDOS_FTP_HOST`, `WEDOS_FTP_USER`, `WEDOS_FTP_PASSWORD`; nahrávají se jen změněné soubory (stav serveru v `build-data/upload.json`, patří do gitu), `npm run upload -- --full` nahraje vše
+- produkční build běží v podsložce: `publicPath` `/sazka/` (`webpack.config.js`), `basename` routeru (`PUBLIC_PATH`), cesty routeru obslouží `dist/.htaccess` (šablona `public/app.htaccess`)
 
 
 

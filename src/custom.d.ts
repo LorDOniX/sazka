@@ -1,3 +1,6 @@
+/** output.publicPath z webpack.config.js (DefinePlugin): "/" v dev, "/sazka/" v produkci */
+declare const PUBLIC_PATH: string;
+
 declare module '*.svg' {
 	const content: any;
 

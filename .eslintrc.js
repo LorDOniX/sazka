@@ -15,6 +15,8 @@ module.exports = {
 		'SMap': 'writable',
 		'mapLoadProm': 'writable',
 		'JAK': 'writable',
+		// webpack DefinePlugin (webpack.config.js)
+		'PUBLIC_PATH': 'readonly',
 	},
 	settings: {
 		react: {

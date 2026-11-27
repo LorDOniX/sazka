@@ -18,15 +18,15 @@
 		<meta property="og:url" content="https://makuderovi.cz">
 
 		<meta name="msapplication-TileColor" content="#da532c" />
-		<meta name="msapplication-config" content="/browserconfig.xml?v=<%= htmlWebpackPlugin.options.version %>" />
-		<meta name="msapplication-TileImage" content="/favicon/mstile-144x144.png?v=<%= htmlWebpackPlugin.options.version %>" />
+		<meta name="msapplication-config" content="<%= htmlWebpackPlugin.files.publicPath %>browserconfig.xml?v=<%= htmlWebpackPlugin.options.version %>" />
+		<meta name="msapplication-TileImage" content="<%= htmlWebpackPlugin.files.publicPath %>favicon/mstile-144x144.png?v=<%= htmlWebpackPlugin.options.version %>" />
 
 		<meta name="mobile-web-app-capable" content="yes" />
 		<meta name="apple-mobile-web-app-capable" content="yes" />
 
-		<link rel="shortcut icon" href="/favicon/favicon.ico?v=<%= htmlWebpackPlugin.options.version %>" type="image/x-icon" />
-		<link rel="apple-touch-icon" href="/favicon/apple-touch-icon-180x180.png?v=<%= htmlWebpackPlugin.options.version %>" />
-		<link rel="icon" sizes="196x196" href="/favicon/apple-touch-icon.png?v=<%= htmlWebpackPlugin.options.version %>" />
+		<link rel="shortcut icon" href="<%= htmlWebpackPlugin.files.publicPath %>favicon/favicon.ico?v=<%= htmlWebpackPlugin.options.version %>" type="image/x-icon" />
+		<link rel="apple-touch-icon" href="<%= htmlWebpackPlugin.files.publicPath %>favicon/apple-touch-icon-180x180.png?v=<%= htmlWebpackPlugin.options.version %>" />
+		<link rel="icon" sizes="196x196" href="<%= htmlWebpackPlugin.files.publicPath %>favicon/apple-touch-icon.png?v=<%= htmlWebpackPlugin.options.version %>" />
 	</head>
 	<body>
 		<div id="app"></div>

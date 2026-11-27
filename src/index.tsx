@@ -31,7 +31,7 @@ const root = createRoot(container);
 // render
 root.render(
 	<StrictMode>
-		<Router>
+		<Router basename={PUBLIC_PATH}>
 			<Routes>
 				<Route element={<PageLayout />}>
 					<Route path={ROUTES.QUICK} element={<QuickLotteriesPage />} />

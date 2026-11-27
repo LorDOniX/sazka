@@ -8,6 +8,7 @@ const StyleLintPlugin = require('stylelint-webpack-plugin');
 const ESLintPlugin = require('eslint-webpack-plugin');
 const CopyPlugin = require('copy-webpack-plugin');
 const TerserPlugin = require('terser-webpack-plugin');
+const webpack = require('webpack');
 const CssMinimizerPlugin = require('css-minimizer-webpack-plugin');
 
 const PACKAGE = require('./package.json');
@@ -16,6 +17,9 @@ module.exports = envVars => {
 	const { env } = envVars;
 	const production = env && env === "prod";
 	const nameWithHase = `[name]${PACKAGE.version.toString().replace(/[.]/g, "")}`;
+	// produkce bezi v podslozce https://app.makuderovi.cz/sazka/ (npm run upload), dev server v korenu
+	const PUBLIC_PATH = production ? '/sazka/' : '/';
+	const withPublicPath = content => content.toString().replace(/__PUBLIC_PATH__/gu, PUBLIC_PATH).replace(/"\/favicon\//gu, `"${PUBLIC_PATH}favicon/`);
 
 	return {
 		mode: production ? 'production' : 'development',
@@ -23,7 +27,7 @@ module.exports = envVars => {
 		entry: path.resolve(__dirname, "./src/index.tsx"),
 		output: {
 			path: path.resolve(__dirname, "./dist"),
-			publicPath: '/',
+			publicPath: PUBLIC_PATH,
 			filename: production ? `${nameWithHase}.js` : '[name].js',
 			chunkFilename: function chunkName() {
 				return `${nameWithHase}.js`;
@@ -118,6 +122,10 @@ module.exports = envVars => {
 			new HtmlWebpackPlugin({
 				template: path.resolve(__dirname, "./public/index.ejs"),
 			}),
+			// basename routeru (src/index.tsx)
+			new webpack.DefinePlugin({
+				PUBLIC_PATH: JSON.stringify(PUBLIC_PATH),
+			}),
 			new CleanWebpackPlugin(),
 			new StyleLintPlugin({
 				customSyntax: "postcss-less",
@@ -128,7 +136,8 @@ module.exports = envVars => {
 			}),
 			new CopyPlugin({
 				patterns: [
-					{ from: 'browserconfig.xml', context: path.resolve(__dirname, 'public') },
+					{ from: 'browserconfig.xml', context: path.resolve(__dirname, 'public'), transform: withPublicPath },
+					...production ? [{ from: 'app.htaccess', to: '.htaccess', toType: 'file', context: path.resolve(__dirname, 'public'), transform: withPublicPath }] : [],
 					{ from: 'manifest.json', context: path.resolve(__dirname, 'public') },
 					{ from: 'robots.txt', context: path.resolve(__dirname, 'public') },
 					{ from: 'favicon/*', context: path.resolve(__dirname, 'src/assets') },

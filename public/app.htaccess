@@ -1,0 +1,8 @@
+# SPA v podslozce (https://app.makuderovi.cz/sazka/) - cesty routeru (/sazka/losy, ...) obslouzi index.html
+# webpack kopiruje do dist/.htaccess a __PUBLIC_PATH__ nahradi za output.publicPath (jen produkcni build)
+RewriteEngine On
+RewriteBase __PUBLIC_PATH__
+RewriteRule ^index\.html$ - [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule . __PUBLIC_PATH__index.html [L]

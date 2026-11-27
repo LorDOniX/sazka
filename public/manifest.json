@@ -10,8 +10,8 @@
 		"type": "image/png",
 		"sizes": "180x180"
 	}],
-	"start_url": "/",
-	"scope": "/",
+	"start_url": "./",
+	"scope": "./",
 	"display": "standalone",
 	"orientation": "portrait",
 	"background_color": "#ffffff",
