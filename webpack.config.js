@@ -19,7 +19,8 @@ module.exports = envVars => {
 	const nameWithHase = `[name]${PACKAGE.version.toString().replace(/[.]/g, "")}`;
 	// produkce bezi v podslozce https://app.makuderovi.cz/sazka/ (npm run upload), dev server v korenu
 	const PUBLIC_PATH = production ? '/sazka/' : '/';
-	const withPublicPath = content => content.toString().replace(/__PUBLIC_PATH__/gu, PUBLIC_PATH).replace(/"\/favicon\//gu, `"${PUBLIC_PATH}favicon/`);
+	// cesty routeru (/sazka/losy) obslouzi SPA fallback v /www/subdom/app/.htaccess (makuderovi/public-app/.htaccess) - vlastni .htaccess s RewriteEngine slozka mit nesmi
+	const withPublicPath = content => content.toString().replace(/"\/favicon\//gu, `"${PUBLIC_PATH}favicon/`);
 
 	return {
 		mode: production ? 'production' : 'development',
@@ -137,7 +138,6 @@ module.exports = envVars => {
 			new CopyPlugin({
 				patterns: [
 					{ from: 'browserconfig.xml', context: path.resolve(__dirname, 'public'), transform: withPublicPath },
-					...production ? [{ from: 'app.htaccess', to: '.htaccess', toType: 'file', context: path.resolve(__dirname, 'public'), transform: withPublicPath }] : [],
 					{ from: 'manifest.json', context: path.resolve(__dirname, 'public') },
 					{ from: 'robots.txt', context: path.resolve(__dirname, 'public') },
 					{ from: 'favicon/*', context: path.resolve(__dirname, 'src/assets') },
